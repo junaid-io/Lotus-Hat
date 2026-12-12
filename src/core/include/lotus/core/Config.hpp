@@ -43,7 +43,7 @@ struct Settings {
 
 namespace config {
 
-/// Directory where config and logs live: %LOCALAPPDATA%\LotusInjector\.
+/// Directory where config and logs live: %LOCALAPPDATA%\LotusHat\.
 [[nodiscard]] std::filesystem::path defaultDirectory();
 
 /// Full path to the config file inside defaultDirectory().

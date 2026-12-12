@@ -1,4 +1,4 @@
-# Lotus Injector — formatting style (based on LLVM, tuned for readability).
+# Lotus Hat — formatting style (based on LLVM, tuned for readability).
 ---
 Language: Cpp
 BasedOnStyle: LLVM

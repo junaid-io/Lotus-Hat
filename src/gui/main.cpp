@@ -14,17 +14,17 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
     Settings settings = config::load(config::defaultFile());
 
     Logger::init(directory / "logs", settings.verboseLogging);
-    LOTUS_INFO("Lotus Injector {} \"{}\" starting ({} build)",
+    LOTUS_INFO("Lotus Hat {} \"{}\" starting ({} build)",
                Version::kString,
                Version::kCodename,
                toString(currentProcessArchitecture()));
 
     gui::Application app;
-    if (!app.initialize(L"Lotus Injector", 1180, 740)) {
+    if (!app.initialize(L"Lotus Hat", 1180, 740)) {
         ::MessageBoxW(nullptr,
                       L"Could not create the window or Direct3D 11 device.\n"
                       L"A GPU/driver with D3D11 support is required.",
-                      L"Lotus Injector",
+                      L"Lotus Hat",
                       MB_ICONERROR | MB_OK);
         Logger::shutdown();
         return 1;
@@ -36,7 +36,7 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
         ui.persist();
     }
 
-    LOTUS_INFO("Lotus Injector shutting down");
+    LOTUS_INFO("Lotus Hat shutting down");
     Logger::shutdown();
     return 0;
 }

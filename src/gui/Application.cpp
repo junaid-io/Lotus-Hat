@@ -139,7 +139,7 @@ bool Application::initialize(const wchar_t* title, int width, int height) {
     wc.hCursor = ::LoadCursor(nullptr, IDC_ARROW);
     wc.hIcon = ::LoadIconW(wc.hInstance, MAKEINTRESOURCEW(IDI_LOTUS));
     wc.hIconSm = wc.hIcon;
-    wc.lpszClassName = L"LotusInjectorWindow";
+    wc.lpszClassName = L"LotusHatWindow";
     ::RegisterClassExW(&wc);
 
     g_hwnd = ::CreateWindowW(wc.lpszClassName,
@@ -249,7 +249,7 @@ void Application::shutdown() {
     cleanupDevice();
     if (g_hwnd) {
         ::DestroyWindow(g_hwnd);
-        ::UnregisterClassW(L"LotusInjectorWindow", ::GetModuleHandleW(nullptr));
+        ::UnregisterClassW(L"LotusHatWindow", ::GetModuleHandleW(nullptr));
         g_hwnd = nullptr;
     }
     initialized_ = false;

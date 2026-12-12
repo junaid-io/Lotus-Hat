@@ -2,6 +2,10 @@ using System.Runtime.InteropServices;
 using System.Text;
 using LotusHat.Shell.Models;
 
+// System.Runtime.InteropServices also defines an Architecture type, so pin the
+// bare name to the shell's own enum (the only one this file means).
+using Architecture = LotusHat.Shell.Models.Architecture;
+
 namespace LotusHat.Shell.Interop;
 
 /// <summary>

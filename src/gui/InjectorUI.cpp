@@ -270,7 +270,7 @@ void InjectorUI::drawPayloadAndMethodPanel() {
     }
 
     // Header.
-    ImGui::TextColored(ImGui::GetStyleColorVec4(ImGuiCol_CheckMark), "Lotus Injector");
+    ImGui::TextColored(ImGui::GetStyleColorVec4(ImGuiCol_CheckMark), "Lotus Hat");
     ImGui::SameLine();
     ImGui::TextDisabled("%s", std::string(Version::kTagline).c_str());
     ImGui::Separator();
@@ -535,7 +535,7 @@ void InjectorUI::drawAuthorizationGate() {
     ImGui::SetNextWindowSize(ImVec2(520, 0));
     if (ImGui::BeginPopupModal("Authorized use only", nullptr, ImGuiWindowFlags_NoMove)) {
         ImGui::TextWrapped(
-            "Lotus Injector is a security-research tool. DLL injection is a dual-use technique: "
+            "Lotus Hat is a security-research tool. DLL injection is a dual-use technique: "
             "use it only on systems you own or are explicitly authorized to test.");
         ImGui::Spacing();
         ImGui::TextWrapped(
@@ -569,7 +569,7 @@ void InjectorUI::drawAboutModal() {
         showAbout_ = false;
     }
     if (ImGui::BeginPopupModal("About Lotus", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
-        ImGui::Text("Lotus Injector %s - \"%s\"",
+        ImGui::Text("Lotus Hat %s - \"%s\"",
                     std::string(Version::kString).c_str(),
                     std::string(Version::kCodename).c_str());
         ImGui::TextDisabled("%s", std::string(Version::kTagline).c_str());

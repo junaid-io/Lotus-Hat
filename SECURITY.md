@@ -2,7 +2,7 @@
 
 ## Intended purpose
 
-Lotus Injector is a **defensive-security research and training tool**. DLL
+Lotus Hat is a **defensive-security research and training tool**. DLL
 injection is a dual-use technique: the same primitives that load a legitimate
 overlay, accessibility shim, or instrumentation library into a process are also
 used by malware. Understanding them first-hand is a core skill for:
@@ -21,7 +21,7 @@ documented Win32 APIs with privileges the operator already holds on the machine.
 
 ## Acceptable use
 
-You may use Lotus Injector only on:
+You may use Lotus Hat only on:
 
 1. Systems you **own**, or
 2. Systems you have **explicit, written authorization** to test.

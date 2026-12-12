@@ -6,8 +6,8 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased] — LotusHat
 
-Rebrands the project from "Lotus Injector" to **LotusHat** and grows the injector
-into one module of a broader toolkit.
+Establishes the project as **LotusHat** and grows the injector into one module of
+a broader toolkit.
 
 ### Added
 - **Native C ABI** (`LotusHatCore.dll`, `src/capi`) wrapping the engine — the

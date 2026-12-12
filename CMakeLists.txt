@@ -1,5 +1,5 @@
 #
-# Lotus Injector — a modern DLL injection framework for authorized security research.
+# Lotus Hat — a modern DLL injection framework for authorized security research.
 # Root build script. See docs/ARCHITECTURE.md for the project layout.
 #
 cmake_minimum_required(VERSION 3.21)
@@ -34,7 +34,7 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 # Lotus targets Windows only: the whole point is the Win32 process/memory API.
 if(NOT WIN32)
     message(FATAL_ERROR
-        "Lotus Injector targets Windows. Configure with the MSVC toolchain "
+        "Lotus Hat targets Windows. Configure with the MSVC toolchain "
         "(Visual Studio 2022 or newer). See README.md for build instructions.")
 endif()
 

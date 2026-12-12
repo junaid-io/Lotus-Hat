@@ -9,8 +9,8 @@
 A modular Windows red-team / blue-team toolkit built around a **native C++
 engine** with a **modern C# (WPF) shell** — seven DLL-injection techniques, a
 process/system explorer, a PE inspector, a detection lab, and a playbook runner.
-It began as "Lotus Injector," a DLL injector I first built as a college project
-in 2024, and grew into a full kit with the injector as just one module.
+It began as a DLL injector I first built as a college project in 2024, and grew
+into a full kit with the injector as just one module.
 
 [![CI](https://github.com/junaid-io/Lotus-Hat/actions/workflows/ci.yml/badge.svg)](https://github.com/junaid-io/Lotus-Hat/actions/workflows/ci.yml)
 [![Release](https://github.com/junaid-io/Lotus-Hat/actions/workflows/release.yml/badge.svg)](https://github.com/junaid-io/Lotus-Hat/releases)

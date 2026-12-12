@@ -69,7 +69,7 @@
             </Grid.RowDefinitions>
 
             <StackPanel Orientation="Horizontal">
-                <TextBlock Text="Lotus Injector" FontSize="18" FontWeight="SemiBold"
+                <TextBlock Text="Lotus Hat" FontSize="18" FontWeight="SemiBold"
                            Foreground="{StaticResource AccentBrush}" />
                 <TextBlock Text="  ·  one module of LotusHat" VerticalAlignment="Bottom"
                            Margin="2,0,0,2" Foreground="{StaticResource MutedBrush}" />

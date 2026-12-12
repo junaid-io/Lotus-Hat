@@ -1,4 +1,4 @@
-# Contributing to Lotus Injector
+# Contributing to Lotus Hat
 
 Thanks for your interest in improving Lotus. This document covers the workflow,
 coding standards, and the scope boundaries the project keeps.

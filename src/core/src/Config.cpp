@@ -83,7 +83,7 @@ std::filesystem::path defaultFile() {
 
 std::string toJson(const Settings& s) {
     json root;
-    root["$schema"] = "lotus-injector/config/v2";
+    root["$schema"] = "lotus-hat/config/v2";
     root["version"] = 2;
 
     auto& appearance = root["appearance"];
