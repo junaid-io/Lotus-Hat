@@ -3,6 +3,7 @@
 #include "lotus/core/Injector.hpp"
 #include "lotus/core/Logger.hpp"
 #include "lotus/core/Process.hpp"
+#include "lotus/core/StringUtils.hpp"
 #include "lotus/core/Version.hpp"
 
 #include <CLI/CLI.hpp>

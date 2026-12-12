@@ -4,10 +4,12 @@
 #include <cstdio>
 #include <string>
 
-#include <winternl.h>
-
-#include "methods/InjectorCommon.hpp"
+#include "methods/InjectorCommon.hpp" // pulls in <windows.h> first
 #include "methods/Methods.hpp"
+
+// winternl.h depends on the base Windows types and must follow <windows.h>.
+// It is the only place NTSTATUS is declared for this translation unit.
+#include <winternl.h>
 
 namespace lotus::methods {
 namespace {
@@ -62,7 +64,7 @@ public:
                                                  THREAD_ALL_ACCESS,
                                                  nullptr,
                                                  target->get(),
-                                                 loadLibrary,
+                                                 reinterpret_cast<PVOID>(loadLibrary),
                                                  pathMemory.address(),
                                                  /*createFlags=*/0,
                                                  0,

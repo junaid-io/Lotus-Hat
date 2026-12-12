@@ -24,6 +24,11 @@
 
 #include <windows.h>
 
+// UNICODE_STRING (used by the LDR entry below) is not declared by <windows.h>;
+// it comes from <winternl.h>, which must follow <windows.h>. This is a plain
+// POD typedef, so it adds no globals or relocations to this loader.
+#include <winternl.h>
+
 namespace {
 
 // Partial LDR entry: only the fields we read, laid out to match ntdll.
