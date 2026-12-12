@@ -3,7 +3,7 @@
 # registry, config (de)serialisation, the PE parser, and string helpers, plus a
 # light self-process integration check.
 # ---------------------------------------------------------------------------
-find_package(GTest CONFIG REQUIRED)
+# GoogleTest comes from FetchContent (see cmake/Dependencies.cmake).
 
 add_executable(lotus_tests
     test_injection_method.cpp

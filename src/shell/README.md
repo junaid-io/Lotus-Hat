@@ -21,8 +21,7 @@ LotusHat.Shell/
 You need the native engine built first (it produces `LotusHatCore.dll`):
 
 ```powershell
-# 1) native engine (from the repo root)
-$env:VCPKG_ROOT = "C:\vcpkg"
+# 1) native engine (from the repo root) — CMake fetches its deps automatically
 cmake --preset x64
 cmake --build --preset x64-release        # -> build/x64/bin/Release/LotusHatCore.dll
 

@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------------
 # lotus-cli — scriptable front-end over the same engine.
 # ---------------------------------------------------------------------------
-find_package(CLI11 CONFIG REQUIRED)
+# CLI11 comes from FetchContent (see cmake/Dependencies.cmake).
 
 add_executable(lotus_cli main.cpp)
 

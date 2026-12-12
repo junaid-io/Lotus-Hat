@@ -1,8 +1,7 @@
 # ---------------------------------------------------------------------------
 # lotus_core — the injection engine. No UI dependencies.
 # ---------------------------------------------------------------------------
-find_package(spdlog CONFIG REQUIRED)
-find_package(nlohmann_json CONFIG REQUIRED)
+# spdlog + nlohmann_json come from FetchContent (see cmake/Dependencies.cmake).
 
 add_library(lotus_core STATIC
     src/StringUtils.cpp

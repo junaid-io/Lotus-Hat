@@ -36,23 +36,16 @@ jobs:
         with:
           dotnet-version: "8.0.x"
 
-      - name: Set up vcpkg
-        uses: lukka/run-vcpkg@v11
-        with:
-          vcpkgGitCommitId: "a7b6122f6b6504d16d96117336a0562693579933"
-
-      - name: Cache vcpkg
+      - name: Cache fetched dependencies
         uses: actions/cache@v4
         with:
-          path: ${{ github.workspace }}/vcpkg/installed
-          key: vcpkg-x64-${{ hashFiles('vcpkg.json') }}
+          path: build/x64/_deps
+          key: deps-x64-${{ hashFiles('cmake/Dependencies.cmake') }}
 
       - name: Build native engine (x64)
         run: |
           cmake --preset x64
           cmake --build --preset x64-release
-        env:
-          VCPKG_ROOT: ${{ github.workspace }}/vcpkg
 
       - name: Publish C# shell (self-contained, single file)
         run: >

@@ -6,10 +6,10 @@ coding standards, and the scope boundaries the project keeps.
 ## Development setup
 
 ```powershell
-# Prerequisites: Visual Studio 2022 (Desktop C++), CMake 3.21+, Ninja, vcpkg.
+# Prerequisites: Visual Studio 2022 (Desktop C++), .NET 8 SDK.
+# CMake/Ninja ship with the VS C++ workload; dependencies are fetched by CMake.
 git clone https://github.com/junaid-io/Lotus-Hat.git
 cd Lotus-Hat
-$env:VCPKG_ROOT = "C:\path\to\vcpkg"
 cmake --preset x64
 cmake --build --preset x64-release
 ctest --preset x64-release

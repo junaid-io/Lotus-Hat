@@ -91,16 +91,17 @@ SmartScreen may warn on first run). Or build from source:
 
 ## Building
 
-**Prerequisites:** 64-bit Windows, Visual Studio 2022 (Desktop C++), CMake ≥ 3.21,
-Ninja, the [.NET 8 SDK](https://dotnet.microsoft.com/), and
-[vcpkg](https://github.com/microsoft/vcpkg).
+**Prerequisites:** 64-bit Windows, Visual Studio 2022 (Desktop C++), and the
+[.NET 8 SDK](https://dotnet.microsoft.com/). CMake and Ninja ship with the VS
+C++ workload. **No package manager needed** — CMake fetches the C++ libraries
+(spdlog, nlohmann-json, CLI11, GoogleTest) itself on first configure.
 
 ```powershell
 git clone https://github.com/junaid-io/Lotus-Hat.git
 cd Lotus-Hat
-$env:VCPKG_ROOT = "C:\vcpkg"
 
 # 1) native engine -> build/x64/bin/Release/LotusHatCore.dll (+ CLI, demo DLL)
+#    First configure downloads the dependencies automatically.
 cmake --preset x64
 cmake --build --preset x64-release
 ctest --preset x64-release
@@ -154,9 +155,9 @@ lotus-cli inject --process notepad.exe --dll lotus_demo.dll --method manual-map 
   implementation, and one factory case — the UI and CLI pick it up automatically.
 - **RAII everywhere Win32 leaks** — handles, remote allocations, suspended
   threads all release deterministically.
-- **No managed dependencies in the shell** — just .NET 8 + WPF, so the build
-  stays simple; the engine's only third-party libs (spdlog, nlohmann-json,
-  CLI11, GoogleTest) come through vcpkg.
+- **No managed dependencies in the shell** — just .NET 8 + WPF; the engine's
+  third-party libs (spdlog, nlohmann-json, CLI11, GoogleTest) are fetched by
+  CMake (FetchContent), so there's no package manager to install.
 - **CI builds the whole stack** — native (x64/x86) + tests + the C# shell — and
   tagged releases produce the installer. clang-format and clang-tidy configs
   included.

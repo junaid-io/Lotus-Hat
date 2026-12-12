@@ -5,15 +5,11 @@
 cmake_minimum_required(VERSION 3.21)
 
 # ---------------------------------------------------------------------------
-# vcpkg integration (manifest mode).
-# Set the toolchain *before* project() so the first configure already has deps.
-# Point VCPKG_ROOT at your vcpkg checkout, or pass -DCMAKE_TOOLCHAIN_FILE=...
+# Dependencies are fetched automatically by CMake (FetchContent) — see
+# cmake/Dependencies.cmake. No vcpkg, no toolchain file, nothing to install:
+# a plain `cmake` configure (CMake GUI / Visual Studio "Open Folder" / CLI)
+# downloads spdlog, nlohmann-json, CLI11 and GoogleTest on first configure.
 # ---------------------------------------------------------------------------
-if(NOT DEFINED CMAKE_TOOLCHAIN_FILE AND DEFINED ENV{VCPKG_ROOT})
-    set(CMAKE_TOOLCHAIN_FILE "$ENV{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
-        CACHE STRING "vcpkg toolchain file")
-endif()
-
 project(LotusHat
     VERSION 2.0.0
     DESCRIPTION "A modular toolkit for authorized offensive security research"
@@ -66,6 +62,11 @@ option(LOTUS_BUILD_TESTS   "Build unit tests (GoogleTest)"                      
 # The Dear ImGui GUI is kept as an optional reference UI; the shipping GUI is the
 # C# WPF shell (built from the .NET solution in src/shell).
 option(LOTUS_BUILD_IMGUI_GUI "Build the legacy Dear ImGui reference UI"           OFF)
+
+# ---------------------------------------------------------------------------
+# Fetch third-party libraries (spdlog, nlohmann-json, CLI11, GoogleTest).
+# ---------------------------------------------------------------------------
+include(cmake/Dependencies.cmake)
 
 # ---------------------------------------------------------------------------
 # Targets
