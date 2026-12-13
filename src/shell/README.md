@@ -2,7 +2,7 @@
 
 The graphical front-end. It contains **no injection logic** — it drives the
 native engine (`LotusHatCore.dll`) entirely through P/Invoke
-(`Interop/NativeEngine.cs`). No NuGet packages; just the .NET 8 SDK + WPF.
+(`Interop/NativeEngine.cs`). No NuGet packages; just the .NET 10 SDK + WPF.
 
 ```
 LotusHat.Shell/
@@ -38,7 +38,7 @@ output is elsewhere, point it there:
 dotnet build -c Release -p:NativeBinDir=C:\path\to\native\bin
 ```
 
-Run `LotusHat.exe` from `src/shell/LotusHat.Shell/bin/x64/Release/net8.0-windows/`.
+Run `LotusHat.exe` from `src/shell/LotusHat.Shell/bin/x64/Release/net10.0-windows/`.
 
 ## Single-file, self-contained publish (no .NET install needed to run)
 

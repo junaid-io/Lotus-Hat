@@ -15,7 +15,7 @@ into a full kit with the injector as just one module.
 [![CI](https://github.com/junaid-io/Lotus-Hat/actions/workflows/ci.yml/badge.svg)](https://github.com/junaid-io/Lotus-Hat/actions/workflows/ci.yml)
 [![Release](https://github.com/junaid-io/Lotus-Hat/actions/workflows/release.yml/badge.svg)](https://github.com/junaid-io/Lotus-Hat/releases)
 [![C++20](https://img.shields.io/badge/engine-C%2B%2B20-00599C?logo=cplusplus)](https://en.cppreference.com/w/cpp/20)
-[![.NET 8 WPF](https://img.shields.io/badge/shell-.NET%208%20WPF-512BD4?logo=dotnet)](https://dotnet.microsoft.com/)
+[![.NET 10 WPF](https://img.shields.io/badge/shell-.NET%2010%20WPF-512BD4?logo=dotnet)](https://dotnet.microsoft.com/)
 [![Platform](https://img.shields.io/badge/platform-Windows%20x64%20%7C%20x86-0078D6?logo=windows)](#building)
 [![License: MIT](https://img.shields.io/badge/License-MIT-ECA1C4.svg)](LICENSE)
 
@@ -92,7 +92,7 @@ SmartScreen may warn on first run). Or build from source:
 ## Building
 
 **Prerequisites:** 64-bit Windows, Visual Studio 2022 (Desktop C++), and the
-[.NET 8 SDK](https://dotnet.microsoft.com/). CMake and Ninja ship with the VS
+[.NET 10 SDK](https://dotnet.microsoft.com/). CMake and Ninja ship with the VS
 C++ workload. **No package manager needed** — CMake fetches the C++ libraries
 (spdlog, nlohmann-json, CLI11, GoogleTest) itself on first configure.
 
@@ -166,7 +166,7 @@ lotus-cli inject --process notepad.exe --dll lotus_demo.dll --method manual-map 
   implementation, and one factory case — the UI and CLI pick it up automatically.
 - **RAII everywhere Win32 leaks** — handles, remote allocations, suspended
   threads all release deterministically.
-- **No managed dependencies in the shell** — just .NET 8 + WPF; the engine's
+- **No managed dependencies in the shell** — just .NET 10 + WPF; the engine's
   third-party libs (spdlog, nlohmann-json, CLI11, GoogleTest) are fetched by
   CMake (FetchContent), so there's no package manager to install.
 - **CI builds the whole stack** — native (x64/x86) + tests + the C# shell — and

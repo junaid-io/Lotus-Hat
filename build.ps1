@@ -93,9 +93,9 @@ try {
     if ($LASTEXITCODE) { throw "Shell build failed." }
 
     # --- 4. Report / launch ---
-    $exe = Join-Path $shellDir "bin\$Arch\$Config\net8.0-windows\LotusHat.exe"
+    $exe = Join-Path $shellDir "bin\$Arch\$Config\net10.0-windows\LotusHat.exe"
     if (-not (Test-Path $exe)) {
-        $exe = Join-Path $shellDir "bin\$Config\net8.0-windows\LotusHat.exe"
+        $exe = Join-Path $shellDir "bin\$Config\net10.0-windows\LotusHat.exe"
     }
     Step "Build complete"
     Write-Host "    $exe" -ForegroundColor Green

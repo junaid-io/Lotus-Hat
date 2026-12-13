@@ -2,12 +2,12 @@
 
   <!--
     LotusHat C# (WPF) shell. Drives the native engine through LotusHatCore.dll
-    (P/Invoke). No NuGet dependencies — just the .NET 8 SDK + WPF — so the build
+    (P/Invoke). No NuGet dependencies — just the .NET 10 SDK + WPF — so the build
     stays simple. Must be x64 (or x86) to match the native DLL it loads.
   -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
