@@ -91,10 +91,11 @@ SmartScreen may warn on first run). Or build from source:
 
 ## Building
 
-**Prerequisites:** 64-bit Windows, Visual Studio 2022 (Desktop C++), and the
-[.NET 10 SDK](https://dotnet.microsoft.com/). CMake and Ninja ship with the VS
-C++ workload. **No package manager needed** — CMake fetches the C++ libraries
-(spdlog, nlohmann-json, CLI11, GoogleTest) itself on first configure.
+**Prerequisites:** 64-bit Windows, Visual Studio 2022 (Desktop C++), the
+[.NET 10 SDK](https://dotnet.microsoft.com/), and [Git](https://git-scm.com/download/win).
+CMake and Ninja ship with the VS C++ workload. **No package manager needed** —
+CMake fetches the C++ libraries (spdlog, nlohmann-json, CLI11, GoogleTest)
+itself on first configure, which is what Git is used for.
 
 **Easiest path — one command (from an ordinary PowerShell):**
 

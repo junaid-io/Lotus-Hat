@@ -64,6 +64,17 @@ Write-Host "    environment: $Arch"
 
 Push-Location $root
 try {
+    # --- 1b. Git is required: CMake uses it to fetch the C++ libraries ---
+    if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
+        throw @"
+Git is not installed (or not on PATH), and CMake needs it to download the C++
+libraries (spdlog, nlohmann-json, CLI11, GoogleTest) on first configure.
+
+Install Git for Windows: https://git-scm.com/download/win
+Then close this window, open a new PowerShell, cd back here, and re-run build.ps1.
+"@
+    }
+
     # --- 2. Native engine (CMake + Ninja) ---
     $buildDir = Join-Path $root "build\$Arch"
     if ($Clean -and (Test-Path $buildDir)) {

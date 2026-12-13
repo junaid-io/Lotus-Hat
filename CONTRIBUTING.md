@@ -6,8 +6,9 @@ coding standards, and the scope boundaries the project keeps.
 ## Development setup
 
 ```powershell
-# Prerequisites: Visual Studio 2022 (Desktop C++), .NET 10 SDK.
-# CMake/Ninja ship with the VS C++ workload; dependencies are fetched by CMake.
+# Prerequisites: Visual Studio 2022 (Desktop C++), .NET 10 SDK, Git.
+# CMake/Ninja ship with the VS C++ workload; dependencies are fetched by CMake
+# (via Git) on first configure.
 git clone https://github.com/junaid-io/Lotus-Hat.git
 cd Lotus-Hat
 cmake --preset x64
