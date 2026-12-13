@@ -96,6 +96,17 @@ SmartScreen may warn on first run). Or build from source:
 C++ workload. **No package manager needed** — CMake fetches the C++ libraries
 (spdlog, nlohmann-json, CLI11, GoogleTest) itself on first configure.
 
+**Easiest path — one command (from an ordinary PowerShell):**
+
+```powershell
+.\build.ps1            # Release x64; add -Run to launch, -Clean to rebuild, -Arch x86 for 32-bit
+```
+
+`build.ps1` finds Visual Studio, enters the correct native-tools environment
+(the CMake presets need an x64/x86 dev environment — a plain shell won't have
+it), builds the engine and the shell, and copies the engine DLLs next to
+`LotusHat.exe`. The manual steps below do the same thing by hand.
+
 ```powershell
 git clone https://github.com/junaid-io/Lotus-Hat.git
 cd Lotus-Hat
