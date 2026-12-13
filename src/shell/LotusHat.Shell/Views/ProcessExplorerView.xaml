@@ -3,7 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Grid Margin="16">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="360" />
+            <!-- Fixed width (non-resizable) so the architecture column always fits. -->
+            <ColumnDefinition Width="400" />
             <ColumnDefinition Width="16" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
@@ -36,7 +37,7 @@
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="56" />
                                     <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="42" />
+                                    <ColumnDefinition Width="64" />
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="{Binding Pid}"
                                            Foreground="{StaticResource MutedBrush}" />

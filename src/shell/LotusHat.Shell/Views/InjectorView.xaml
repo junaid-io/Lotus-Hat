@@ -3,16 +3,11 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Grid Margin="16">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="320" MinWidth="240" MaxWidth="400" />
+            <!-- Fixed width (non-resizable) so the architecture column always fits. -->
+            <ColumnDefinition Width="400" />
             <ColumnDefinition Width="16" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
-
-        <!-- Drag to widen the target list (up to ~400px). -->
-        <GridSplitter Grid.Column="1" Width="16" HorizontalAlignment="Center"
-                      VerticalAlignment="Stretch" Background="Transparent"
-                      ResizeBehavior="PreviousAndNext" ResizeDirection="Columns"
-                      ToolTip="Drag to resize" />
 
         <!-- ================= Target column ================= -->
         <Grid Grid.Column="0">
@@ -46,7 +41,7 @@
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="56" />
                                     <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="42" />
+                                    <ColumnDefinition Width="64" />
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="{Binding Pid}"
                                            Foreground="{StaticResource MutedBrush}" />

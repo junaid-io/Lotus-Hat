@@ -114,14 +114,50 @@ public sealed class PlaybookViewModel : ObservableObject
                 continue;
             }
 
+            string dllPath = ResolveDll(row.Dll);
             var outcome = await Task.Run(() =>
-                NativeEngine.Inject(pid, row.Dll, row.Method, 10_000, true, false));
+                NativeEngine.Inject(pid, dllPath, row.Method, 10_000, true, false));
 
             row.Status = outcome.Success ? "ok" : "failed";
             row.Detail = $"PID {pid}: {outcome.Message} [{outcome.ElapsedMs} ms]";
         }
         HasResults = true;
         Status = "Playbook complete. You can export a report.";
+    }
+
+    /// <summary>
+    /// Turn a playbook's DLL reference into an absolute path. Remote injection
+    /// (create-remote-thread, queue-user-apc, …) resolves a bare name against
+    /// the <em>target</em> process's DLL search path, and manual-map opens it
+    /// relative to our working directory — neither is the app folder — so a bare
+    /// name like "lotus_demo.dll" must be made absolute first. Prefer the file
+    /// shipped next to the app, then one beside the playbook file.
+    /// </summary>
+    private string ResolveDll(string dll)
+    {
+        if (string.IsNullOrWhiteSpace(dll) || Path.IsPathRooted(dll))
+        {
+            return dll;
+        }
+
+        string besideApp = Path.Combine(AppContext.BaseDirectory, dll);
+        if (File.Exists(besideApp))
+        {
+            return besideApp;
+        }
+
+        if (!string.IsNullOrEmpty(_playbookPath))
+        {
+            string besidePlaybook = Path.GetFullPath(
+                Path.Combine(Path.GetDirectoryName(_playbookPath) ?? ".", dll));
+            if (File.Exists(besidePlaybook))
+            {
+                return besidePlaybook;
+            }
+        }
+
+        // Fall back to the app-relative path so any error names a real location.
+        return besideApp;
     }
 
     private static uint ResolvePid(string processName)
