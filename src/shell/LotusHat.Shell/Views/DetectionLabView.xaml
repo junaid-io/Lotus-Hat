@@ -15,9 +15,6 @@
         <StackPanel Orientation="Horizontal">
             <TextBlock Text="Detection Lab" FontSize="18" FontWeight="SemiBold"
                        Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center" />
-            <TextBlock Text="  ·  what each method does, and what a defender sees"
-                       Foreground="{StaticResource MutedBrush}" VerticalAlignment="Bottom"
-                       Margin="4,0,0,2" />
         </StackPanel>
 
         <ComboBox Grid.Row="1" ItemsSource="{Binding Methods}" SelectedItem="{Binding SelectedMethod}"

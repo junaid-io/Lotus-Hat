@@ -3,10 +3,16 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Grid Margin="16">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="320" />
+            <ColumnDefinition Width="320" MinWidth="240" MaxWidth="400" />
             <ColumnDefinition Width="16" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
+
+        <!-- Drag to widen the target list (up to ~400px). -->
+        <GridSplitter Grid.Column="1" Width="16" HorizontalAlignment="Center"
+                      VerticalAlignment="Stretch" Background="Transparent"
+                      ResizeBehavior="PreviousAndNext" ResizeDirection="Columns"
+                      ToolTip="Drag to resize" />
 
         <!-- ================= Target column ================= -->
         <Grid Grid.Column="0">
@@ -71,8 +77,6 @@
             <StackPanel Orientation="Horizontal">
                 <TextBlock Text="Lotus Hat" FontSize="18" FontWeight="SemiBold"
                            Foreground="{StaticResource AccentBrush}" />
-                <TextBlock Text="  ·  one module of LotusHat" VerticalAlignment="Bottom"
-                           Margin="2,0,0,2" Foreground="{StaticResource MutedBrush}" />
             </StackPanel>
             <TextBlock Grid.Row="0" HorizontalAlignment="Right" Text="{Binding EngineBanner}"
                        Foreground="{StaticResource MutedBrush}" FontSize="11"

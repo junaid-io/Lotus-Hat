@@ -30,9 +30,6 @@
                                    Foreground="{StaticResource TextBrush}" Margin="8,0,0,0"
                                    VerticalAlignment="Center" />
                     </StackPanel>
-                    <TextBlock Text="Authorized offensive-security toolkit"
-                               Foreground="{StaticResource MutedBrush}" FontSize="11"
-                               Margin="2,4,0,0" TextWrapping="Wrap" />
                     <Border Height="1" Background="{StaticResource BorderBrush}" Margin="0,16" />
                 </StackPanel>
 
