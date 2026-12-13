@@ -24,8 +24,9 @@
             <DockPanel Margin="14,18,14,14">
                 <StackPanel DockPanel.Dock="Top">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="✿" FontSize="22" Foreground="{StaticResource Accent2Brush}"
-                                   VerticalAlignment="Center" />
+                        <Image Source="/Assets/lotus.png" Width="30" Height="30"
+                               VerticalAlignment="Center"
+                               RenderOptions.BitmapScalingMode="HighQuality" />
                         <TextBlock Text="LotusHat" FontSize="20" FontWeight="SemiBold"
                                    Foreground="{StaticResource TextBrush}" Margin="8,0,0,0"
                                    VerticalAlignment="Center" />

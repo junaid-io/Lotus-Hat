@@ -24,6 +24,7 @@
 
   <ItemGroup>
     <Resource Include="Assets\lotus.ico" />
+    <Resource Include="Assets\lotus.png" />
   </ItemGroup>
 
   <!--
